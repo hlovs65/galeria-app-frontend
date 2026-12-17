@@ -210,7 +210,7 @@ function App() {
         </main>
 
         <footer className="footer">
-          <p>&copy; 2025 Maravillas naturales de Mexico. Todos los derechos reservados.</p>
+          <p>&copy; {new Date().getFullYear()} Maravillas naturales de Mexico. Todos los derechos reservados.</p>
         </footer>
       </div >
     </>

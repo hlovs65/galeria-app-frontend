@@ -42,11 +42,11 @@ const Navbar = () => {
                 <span>Logout</span>
               </Link>
             </>
-              ) : (
-              <Link to="/login" className="nav-button">
-                <i className="material-icons">login</i>
-                <span>Login</span>
-              </Link>
+          ) : (
+            <Link to="/login" className="nav-button">
+              <i className="material-icons">login</i>
+              <span>Login</span>
+            </Link>
           )}
         </li>
       </ul>

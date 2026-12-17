@@ -73,7 +73,13 @@ const Gallery = ({
                 name={`select-${image.id}`}
               />
               <Link to={`/image/${image.id}`}>
-                <img src={`${API_BASE_URL}${image.imageUrl}`} alt={image.title} />
+                <img
+                  src={image.imageUrl.startsWith('http')
+                    ? image.imageUrl
+                    : `${API_BASE_URL}${image.imageUrl}`
+                  }
+                  alt={image.title}
+                />
                 <h2>{image.title}</h2>
                 <p>{image.description}</p>
               </Link>

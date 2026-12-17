@@ -12,6 +12,8 @@ const AddImageForm = ({ onImageAdd }) => {
   const [description, setDescription] = useState("");
   const [imageFile, setImageFile] = useState(null);
 
+  const [isSubmitting, setIsSubmitting] = useState(false); // Estado para controlar el envío del formulario y evitar envíos múltiples 
+
   if (!puedeGestionar) {
     return (
       <div className="alert-denied">
@@ -23,6 +25,10 @@ const AddImageForm = ({ onImageAdd }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (isSubmitting) {
+      return; // Evita envíos múltiples
+    }
+
     // 1. Preparar los datos con FormData
     const formData = new FormData();
     formData.append("title", title);
@@ -33,6 +39,8 @@ const AddImageForm = ({ onImageAdd }) => {
 
 
     try {
+      setIsSubmitting(true); // Establece el estado de envío a true para evitar envíos múltiples    
+
       // 2. Enviar la solicitud POST al backend
       const response = await fetch(API_URL, {
         method: "POST",
@@ -56,6 +64,8 @@ const AddImageForm = ({ onImageAdd }) => {
     } catch (error) {
       console.error("Error de red:", error);
       alert("Error de red al agregar la imagen");
+    } finally {
+      setIsSubmitting(false); // Restablece el estado de envío (sea cual sea el resultado) para permitir nuevos envíos  
     }
   };
 
@@ -69,6 +79,7 @@ const AddImageForm = ({ onImageAdd }) => {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               required
+              disabled={isSubmitting} // Deshabilita el campo de título mientras se está enviando el formulario 
             />
           </div>
           <div className="form-group">
@@ -77,6 +88,7 @@ const AddImageForm = ({ onImageAdd }) => {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               required
+              disabled={isSubmitting} // Deshabilita el campo de descripción mientras se está enviando el formulario
             />
           </div>
           <div className="form-group">
@@ -86,9 +98,12 @@ const AddImageForm = ({ onImageAdd }) => {
               accept="image/*"
               onChange={(e) => setImageFile(e.target.files[0])}
               required
+              disabled={isSubmitting} // Deshabilita el campo de archivo mientras se está enviando el formulario
             />
           </div>
-          <button type="submit">Agregar Imagen</button>
+          <button type="submit" disabled={isSubmitting}>
+            {isSubmitting ? "Guardando..." : "Agregar Imagen"}
+          </button>
     </form>
   );
 };

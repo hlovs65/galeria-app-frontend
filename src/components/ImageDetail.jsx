@@ -94,7 +94,14 @@ function ImageDetail({ images, onImageUpdate, onImageDelete }) { // Recibe las i
   // Renderiza los detalles de la tarjeta si la encontró
   return (
     <div className="image-detail-container">
-      <img src={`${API_BASE_URL}${image.imageUrl}`} alt={image.title} className="image-detail" />
+      <img
+        src={image.imageUrl.startsWith('http')
+          ? image.imageUrl
+          : `${API_BASE_URL}${image.imageUrl}`
+        }
+        alt={image.title}
+        className="image-detail"
+      />
       {isEditing ? (
         <form onSubmit={handleUpdateImage} className="add-image-form">
           <div className="form-group">
